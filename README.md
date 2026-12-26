@@ -65,7 +65,7 @@
 *   `regex`：各国家/地区代理组与分组模式下的「手动选择」组改用 `include-all` 模式，由 Mihomo 内核在运行时动态填充节点（地区组再附加正则 `filter`）；展平模式下的各服务组也直接使用同一套展平节点候选（`regex=true` 时为 `include-all`，并通过 `exclude-filter` 排除落地节点与 Tailscale 节点），而非在脚本执行时枚举节点名称（默认 false）[^regex]
 *   `tun`：启用 TUN 模式（gvisor 栈，自动配置路由排除地址与 DNS 劫持，默认 false）。不用 mips 栈，是因为 mihomo v1.19.31 以前的内核不认识这个取值，会让整份配置加载失败
 *   `threshold`：国家/地区节点数量小于该值时不显示分组（默认 2）；过滤后不足 2 个地区时自动展平，不再生成地区组
-*   `adblock`：去广告规则（0=关闭，1=adrules.top，2=217heidai，3=AWAvenue，默认 3）
+*   `adblock`：去广告规则（0=关闭，1=adrules.top，2=217heidai，3=AWAvenue，默认 3）。仅当去广告开启时，覆写脚本才会在广告列表前添加一条例外，将 `szbdyd.com` 及其子域交给「哔哩哔哩」组处理，以保留视频候补源。
 *   `asn`：为「AI服务」追加 `IP-ASN` 规则，覆盖 Anthropic, PBC 在 ARIN 名下的全部 5 个 ASN（399358、60808、4167、400243、401551），排在 Anthropic 的 IP 段规则之后（默认 false）。开启后客户端必须能下载 ASN 数据库（`GeoLite2-ASN.mmdb`），下载不到时整份配置加载失败。预生成的 YAML 覆写不包含这些规则
 
 > **向后兼容**：旧的 `loadbalance` 参数仍然可用。当 `grouptype` 未指定时，`loadbalance=true` 等价于 `grouptype=2`，`loadbalance=false` 等价于 `grouptype=1`。

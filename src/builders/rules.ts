@@ -89,8 +89,14 @@ export function buildRules({
         `GEOIP,private,DIRECT,no-resolve`,
         // 排在局域网直连之后：内网主机的 SSH 直连，只有外部主机的 SSH 进 SSH 组
         `DST-PORT,22,${PROXY_GROUPS.SSH}`,
-        adblockSource > 0 ? ruleSet("ADBlock", PROXY_GROUPS.AD_BLOCK) : null,
-        adblockSource > 0 ? ruleSet("AdditionalFilter", PROXY_GROUPS.AD_BLOCK) : null,
+        ...(adblockSource > 0
+            ? [
+                  // AWAvenue 收录了 B 站的 PCDN 域名，优先交给哔哩哔哩组，保留播放兜底。
+                  `DOMAIN-SUFFIX,szbdyd.com,${PROXY_GROUPS.BILIBILI}`,
+                  ruleSet("ADBlock", PROXY_GROUPS.AD_BLOCK),
+                  ruleSet("AdditionalFilter", PROXY_GROUPS.AD_BLOCK),
+              ]
+            : []),
         ruleSet("SogouInput", PROXY_GROUPS.SOGOU_INPUT),
         `DOMAIN-SUFFIX,truthsocial.com,${PROXY_GROUPS.TRUTH_SOCIAL}`,
         ruleSet("SteamFix", "DIRECT"),

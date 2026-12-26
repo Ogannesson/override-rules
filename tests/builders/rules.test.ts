@@ -226,28 +226,27 @@ describe("buildRules", () => {
         assert.equal(rules.at(-1), "MATCH,Final");
     });
 
-    it("adblock=0 时不包含任何广告拦截规则", () => {
-        const rules = buildRules({
-            quicEnabled: true,
-            hasTailscale: false,
-            adblockSource: 0,
-            asnEnabled: false,
-        });
+    it("adblock=0 时不包含广告拦截规则和 B 站 PCDN 例外", () => {
+        const rules = rulesWith({ adblockSource: 0 });
         assert.ok(!rules.some((rule) => rule.includes("广告拦截")));
+        assert.ok(!rules.some((rule) => rule.includes("szbdyd.com")));
     });
 
-    it("adblock>0 时统一引用 ADBlock 与 AdditionalFilter", () => {
-        for (const adblockSource of [1, 2, 3] as const) {
-            const rules = buildRules({
-                quicEnabled: true,
-                hasTailscale: false,
-                adblockSource,
-                asnEnabled: false,
-            });
-            assert.ok(rules.includes("RULE-SET,ADBlock,广告拦截"));
-            assert.ok(rules.includes("RULE-SET,AdditionalFilter,广告拦截"));
-        }
-    });
+    for (const adblockSource of [1, 2, 3] as const) {
+        it(`adblock=${adblockSource} 时在 SSH 之后、两条广告规则之前分流 B 站 PCDN`, () => {
+            const expected = rulesWith({ adblockSource: 0 });
+            const ssh = expected.indexOf("DST-PORT,22,SSH");
+            assert.ok(ssh > 0);
+            expected.splice(
+                ssh + 1,
+                0,
+                "DOMAIN-SUFFIX,szbdyd.com,哔哩哔哩",
+                "RULE-SET,ADBlock,广告拦截",
+                "RULE-SET,AdditionalFilter,广告拦截"
+            );
+            assert.deepEqual(rulesWith({ adblockSource }), expected);
+        });
+    }
 });
 
 describe("buildRules：Antigravity 与 AI服务 规则", () => {

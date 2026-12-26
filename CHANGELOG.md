@@ -1,5 +1,39 @@
 # Changelog
 
+## [2.10.2](https://github.com/powerfullz/override-rules/compare/src-v2.10.1...src-v2.10.2) (2026-12-26)
+
+
+### Bug Fixes
+
+- Route szbdyd.com through Bilibili before ad filters ([d644b9d](https://github.com/powerfullz/override-rules/commit/d644b9d27d02b51d4bddefef20c084a07d47625d))
+- 将 SSH 端口规则挪到局域网直连之后，内网主机的 SSH 直连 ([2ca3919](https://github.com/powerfullz/override-rules/commit/2ca39193054cc64129b82ed22fcea2d026080ed4))
+- 展平模式下服务分组不再 include-all，避免节点重复列出 ([ac86467](https://github.com/powerfullz/override-rules/commit/ac86467fc7ea7cee69f066ec1d08b398950054f3))
+- Tun 网络栈保持 gvisor，避免旧版内核无法加载配置 ([fe40bdc](https://github.com/powerfullz/override-rules/commit/fe40bdc679e6ed455614196dd6e5efd39a200a95))
+- Add vscode download domain to avoid slow download speed ([57ddf3c](https://github.com/powerfullz/override-rules/commit/57ddf3c92870950c8c7a10c2e7cc3403f54a88f1))
+
+
+### Chores
+
+- Update dependencies ([218e2c1](https://github.com/powerfullz/override-rules/commit/218e2c18f25db8cc71345a3158cb7fc0b7f04b54))
+
+
+### Documentation
+
+- Explain the Bilibili fallback rule and its priority ([16e66c9](https://github.com/powerfullz/override-rules/commit/16e66c96abbb5e369b8ca50383327a589d52b033))
+- 说明 Antigravity 分组收录 Gemini 对话及拆分的局限 ([3bc7e3f](https://github.com/powerfullz/override-rules/commit/3bc7e3fe62367d48a01184374ac08d6bd0c01eef))
+- 同步 fork 的分组、参数与规则说明 ([af96dad](https://github.com/powerfullz/override-rules/commit/af96dadb63e18408d19b813b6a28cba08f057611))
+
+
+### Features
+
+- 将 Gemini 网页版与 App 的对话并入 Antigravity 分组 ([6081c24](https://github.com/powerfullz/override-rules/commit/6081c24ed374a00309dc9b361a40f1654a1b37f5))
+- 新增 Twitter静态资源 分组，在静态资源规则集之前截住 Twitter 静态域名 ([49f910c](https://github.com/powerfullz/override-rules/commit/49f910c35b7041c13fc18efe060e129f90787c16))
+- 新增 Antigravity 分组，aiplatform 规则并入该组 ([5a79d03](https://github.com/powerfullz/override-rules/commit/5a79d03d3da2a6b480135b13983fdf4a3af81402))
+- 新增 WARP节点、Global家宽 分组，出口可变的节点不进地区与低倍率分组 ([2d73cc8](https://github.com/powerfullz/override-rules/commit/2d73cc85bed720523ecc89ed5219055e60b2e2cd))
+- 地区分组按节点名开头的国旗归类，新增朝鲜地区 ([38d1d02](https://github.com/powerfullz/override-rules/commit/38d1d029add125601ae18381db2adc831e21424c))
+- 服务分组始终 include-all，可直接选择具体节点 ([a9bf50e](https://github.com/powerfullz/override-rules/commit/a9bf50e50e675b9cb47d4577ac00253def88fe90))
+- 新增 游戏下载、SSH 分组与分流规则，金融服务 默认走选择代理 ([bc9c5d6](https://github.com/powerfullz/override-rules/commit/bc9c5d6f0d2bdc8a1cbc0f01422c0493de19ece9))
+- 将 AI服务 规则置顶并补充 geosite 未收录的规则，新增 asn 参数 ([238aa39](https://github.com/powerfullz/override-rules/commit/238aa39ab8e1ced1372eefaf77759f04fb3e3ac4))
 ## [2.10.1](https://github.com/powerfullz/override-rules/compare/src-v2.10.0...src-v2.10.1) (2026-11-08)
 
 
@@ -152,6 +186,22 @@
 
 - 添加地区组展平优化草案 (issue #64) ([411920e](https://github.com/powerfullz/override-rules/commit/411920e78f895dd74e123db7a0b66c4966134f16))
 - 同步模块化重构后的结构说明 ([22ea62b](https://github.com/powerfullz/override-rules/commit/22ea62bc805dc4341eb7f7e0daee47c52f9153a3))
+- 说明服务分组会直接列出全部节点 ([d2b9f08](https://github.com/powerfullz/override-rules/commit/d2b9f0837debb7a9c3d113884a54548bc279a51e))
+
+
+### Features
+
+- 服务分组可直接选择具体节点，地区组为空时自动选择/故障转移退回全部节点 ([379e50f](https://github.com/powerfullz/override-rules/commit/379e50f3d143365c766f0e65442f02758967608a))
+- 地区分组按实际出口归类，新增 Global家宽 分组与朝鲜地区 ([db615f2](https://github.com/powerfullz/override-rules/commit/db615f24e9cc81eefc0624d92f1113cbbdc4df3c))
+- AI服务 补充 geosite 未收录的规则，新增 asn 参数 ([b06d092](https://github.com/powerfullz/override-rules/commit/b06d0928b788815e9c20416f471e4ee440876e46))
+- 金融服务 默认走选择代理 ([4103a26](https://github.com/powerfullz/override-rules/commit/4103a268e714d16517f03987a331d8ee31de94a1))
+- AI 规则改排第二、保留 SSH 分组 ([a2a382a](https://github.com/powerfullz/override-rules/commit/a2a382af71c0d8caff612180b0968c1173e1698e))
+- AI服务 规则置顶为第一条 ([59e1e84](https://github.com/powerfullz/override-rules/commit/59e1e8476fc9c9e5d397f9d25497fccf7988a2d8))
+
+
+### Other
+
+- 合并上游 powerfullz/override-rules 2.5.5 → 2.7.6 ([bdd013c](https://github.com/powerfullz/override-rules/commit/bdd013cb8d6b5d6dd8c919e02e336a047aa05f77))
 
 
 ### Refactoring
@@ -279,6 +329,8 @@ Fixes #66 ([c149a40](https://github.com/powerfullz/override-rules/commit/c149a40
 ### Features
 
 - 为手动选择代理组完整书写节点名称 ([de96f23](https://github.com/powerfullz/override-rules/commit/de96f230d688fdaa5106e9a7ac5372e061de57c8))
+- 新增游戏下载分流并开放静态资源节点选择 ([d6badd6](https://github.com/powerfullz/override-rules/commit/d6badd62fdcd7d9e0194276aaa553f58341b5b9e))
+- 新增 WARP节点 分组，隔离可切换地区的 Cloudflare WARP 出口 ([809b82a](https://github.com/powerfullz/override-rules/commit/809b82a73af0fe68b6ec4acfffe412bd0ef6b9ea))
 ## [2.5.5](https://github.com/powerfullz/override-rules/compare/src-v2.5.4...src-v2.5.5) (2026-06-30)
 
 
